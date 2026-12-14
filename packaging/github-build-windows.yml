@@ -1,0 +1,22 @@
+# Optional: builds PhysicsSandbox.exe on GitHub's Windows runners, so you need no Windows machine.
+# Copy this file to  .github/workflows/build-windows.yml  in your repository, push, then open
+# Actions > "Build Windows exe" > the latest run > Artifacts > PhysicsSandbox-windows.
+name: Build Windows exe
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m PyInstaller --noconfirm --clean --distpath dist --workpath build packaging/physics_sandbox.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysicsSandbox-windows
+          path: dist/PhysicsSandbox.exe

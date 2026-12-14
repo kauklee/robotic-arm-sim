@@ -1,0 +1,7 @@
+numpy>=1.24
+imgui-bundle>=1.6.0
+pyglet>=2.0.0
+# imgui_bundle's pyglet backend draws the GUI through PyOpenGL
+PyOpenGL>=3.1.6
+# imgui_bundle's pyglet backend imports distutils, which Python 3.12+ no longer ships
+setuptools; python_version >= "3.12"

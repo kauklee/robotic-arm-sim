@@ -1,0 +1,27 @@
+[project]
+name = "robotic-arm-sim"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Kauk Lee", email = "kauklee@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "imgui-bundle>=1.6.0",
+    "numpy>=1.24",
+    "pyglet>=2.0.0",
+    "pyopengl>=3.1.6",
+    "setuptools>=84.2.1 ; python_full_version >= '3.12'",
+]
+
+[project.scripts]
+robotic-arm-sim = "robotic_arm_sim:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]  
+include=["tests"]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
